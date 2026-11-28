@@ -178,10 +178,12 @@ INSERT INTO transacao (...) VALUES (...)
 ON CONFLICT (id_externo) DO NOTHING
 ```
 
-O writer estende `JdbcBatchItemWriter` e sobrescreve `processUpdateCounts(int[])` (ponto de
-extensão oficial desde o Spring Batch 5.1) para contar quantos itens retornaram atualização `0`
-(conflito) e atualizar `importacao` na mesma transação. `assertUpdates=false` é obrigatório porque
-um conflito é um resultado esperado.
+O writer estende `JdbcBatchItemWriter` e conta, após cada lote, quantas linhas foram realmente
+inseridas para o conjunto de `numero_linha` do chunk. A diferença para o tamanho do chunk é o
+número de duplicados. O motivo de não usar apenas `processUpdateCounts(int[])` é o
+`reWriteBatchedInserts=true`: o driver PostgreSQL devolve `SUCCESS_NO_INFO`, sem distinguir
+inserts de conflitos. A contagem por conjunto de linhas e a atualização de `importacao` ocorrem
+na mesma transação do chunk, inclusive no modo paralelo.
 
 ### Relatório
 
@@ -209,7 +211,9 @@ fina por chunk. O README registra essa limitação.
 
 `GET /api/execucoes` lista as execuções recentes; `GET /api/execucoes/{id}` detalha uma execução;
 `GET /api/relatorios` lista as conciliações. Os endpoints apenas consultam o `JobExplorer` e o
-banco, sem disparar jobs nem conter regra de negócio.
+banco, sem disparar jobs nem conter regra de negócio. O campo `lidos` soma leituras confirmadas e
+skips de leitura; `gravados` consulta as transações efetivamente persistidas para a execução, não
+as tentativas de escrita que conflitaram.
 
 ### Métricas
 

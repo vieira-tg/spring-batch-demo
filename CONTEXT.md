@@ -33,7 +33,9 @@ id_externo,conta,data,valor,categoria,descricao
 - `descricao`: texto livre, sem vírgulas.
 
 O gerador cria arquivos de 100 mil e 1 milhão de linhas com casos inválidos e duplicados
-distribuídos de forma determinística (seed fixa).
+distribuídos de forma determinística (seed fixa). O prefixo do `id_externo` inclui a quantidade de
+linhas (`TX100000-...` e `TX1000000-...`), de modo que arquivos de tamanhos diferentes não colidam
+entre si. A duplicidade proposital continua dentro de cada arquivo.
 
 ## Escopo funcional
 
@@ -74,11 +76,14 @@ distribuídos de forma determinística (seed fixa).
 - Projeto criado do zero em 2026-11-28.
 - Versões conferidas no Maven Central.
 - Documentos de regras, arquitetura, contexto e tarefa criados.
-- Implementação, testes, Docker, CI e README em andamento (ver `CURRENT_TASK.md`).
+- Implementação concluída: job, skip, restart, relatório, gerador de CSV, API REST, métricas, Docker, Compose e CI.
+- Suíte com 14 testes: unitários do processor/gerador e integração com Testcontainers cobrindo job completo, motivos de rejeição, restart, idempotência e API. A última execução completa foi verde; a validação final com Docker está registrada em `CURRENT_TASK.md`.
+- README com benchmarks reais, diagramas, comandos e roteiro de restart concluído.
 
 ## Máquina de referência dos benchmarks
 
 - Windows 10, Intel Core i5-9400 (6 núcleos físicos), 16 GB de RAM.
-- Docker Desktop com engine Linux.
-- JDK 21.0.2.
+- JDK 21.0.2; aplicação executada no Windows.
+- PostgreSQL 14.24 no WSL2 (ext4) para as medições, isolando o ruído de I/O do Docker Desktop.
+- O Compose e os testes de integração usam PostgreSQL 17 em container.
 - Os tempos do README são medições reais desta máquina, não valores teóricos.
