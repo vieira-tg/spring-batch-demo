@@ -54,14 +54,11 @@ app:
     paralelo: ${APP_BATCH_PARALELO:false}
     threads: ${APP_BATCH_THREADS:4}
   importacao:
-    arquivo-padrao: ${APP_ARQUIVO:dados/transacoes-100k.csv}
     falhar-na-linha-padrao: ${APP_DEMO_FALHAR_NA_LINHA:0}
   gerador:
     linhas: ${APP_GERADOR_LINHAS:100000}
     saida: ${APP_GERADOR_SAIDA:dados/transacoes-100k.csv}
     seed: ${APP_GERADOR_SEED:20261128}
-  api:
-    execucoes-limit: ${APP_API_EXECUCOES_LIMIT:20}
 
 logging:
   charset:

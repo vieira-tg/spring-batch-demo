@@ -14,7 +14,8 @@ Tarefa atual: construir o repositório público `spring-batch-demo` do zero.
 - [x] Etapa 6: step paralelo opcional.
 - [x] Etapa 7: Dockerfile, docker-compose, GitHub Actions.
 - [x] Etapa 8: benchmarks reais, README completo e revisão final.
-- [ ] Etapa 9: validação final com Docker ativo e push para o GitHub.
+- [x] Etapa 9: push do repositório público para o GitHub.
+- [ ] Validação manual final: `./mvnw verify` e `docker compose up --build` com Docker ativo; acompanhar CI.
 
 ## Pendências de validação manual
 
@@ -28,7 +29,8 @@ docker compose up --build
 
 A última execução completa da suíte antes do ajuste final do writer passou com 14 testes verdes.
 Após o ajuste, os jobs de 100 mil e 1 milhão foram executados manualmente contra PostgreSQL,
-inclusive no modo paralelo, com relatório de conciliação correto.
+inclusive no modo paralelo, com relatório de conciliação correto. O CI do GitHub também deve ser
+acompanhado no primeiro push.
 
 ## Critérios de pronto
 
