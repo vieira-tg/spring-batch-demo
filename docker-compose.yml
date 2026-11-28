@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: spring-batch-demo-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-spring_batch_demo}
+      POSTGRES_USER: ${POSTGRES_USER:-spring_batch_demo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      - postgres-dados:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spring-batch-demo-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-spring_batch_demo}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-spring_batch_demo}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+      APP_BATCH_CHUNK_SIZE: ${APP_BATCH_CHUNK_SIZE:-1000}
+      APP_BATCH_SKIP_LIMIT: ${APP_BATCH_SKIP_LIMIT:-100}
+      APP_BATCH_PARALELO: ${APP_BATCH_PARALELO:-false}
+      APP_BATCH_THREADS: ${APP_BATCH_THREADS:-4}
+    volumes:
+      - ./dados:/dados
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    # Na primeira subida o entrypoint gera os CSVs e este comando dispara a importação.
+    command: ["--arquivo=/dados/transacoes-100k.csv"]
+
+volumes:
+  postgres-dados:

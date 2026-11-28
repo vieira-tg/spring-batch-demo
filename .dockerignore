@@ -1,0 +1,9 @@
+.git
+.gitignore
+.github
+.idea
+.vscode
+target
+dados
+*.log
+*.csv
