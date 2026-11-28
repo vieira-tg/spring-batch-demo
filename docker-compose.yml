@@ -25,11 +25,11 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-spring_batch_demo}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-spring_batch_demo}?reWriteBatchedInserts=true
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-spring_batch_demo}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
       APP_BATCH_CHUNK_SIZE: ${APP_BATCH_CHUNK_SIZE:-1000}
-      APP_BATCH_SKIP_LIMIT: ${APP_BATCH_SKIP_LIMIT:-100}
+      APP_BATCH_SKIP_LIMIT: ${APP_BATCH_SKIP_LIMIT:-1000}
       APP_BATCH_PARALELO: ${APP_BATCH_PARALELO:-false}
       APP_BATCH_THREADS: ${APP_BATCH_THREADS:-4}
     volumes:

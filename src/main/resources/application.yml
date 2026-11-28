@@ -3,13 +3,16 @@ spring:
     name: spring-batch-demo
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/spring_batch_demo}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/spring_batch_demo?reWriteBatchedInserts=true}
     username: ${SPRING_DATASOURCE_USERNAME:spring_batch_demo}
     password: ${SPRING_DATASOURCE_PASSWORD:}
     hikari:
       maximum-pool-size: ${APP_DB_POOL_SIZE:12}
       minimum-idle: 2
       connection-timeout: 10000
+      data-source-properties:
+        # O driver PostgreSQL reescreve lotes em INSERT multi-linha, reduzindo round trips.
+        reWriteBatchedInserts: true
 
   flyway:
     enabled: true
@@ -47,7 +50,7 @@ management:
 app:
   batch:
     chunk-size: ${APP_BATCH_CHUNK_SIZE:1000}
-    skip-limit: ${APP_BATCH_SKIP_LIMIT:100}
+    skip-limit: ${APP_BATCH_SKIP_LIMIT:1000}
     paralelo: ${APP_BATCH_PARALELO:false}
     threads: ${APP_BATCH_THREADS:4}
   importacao:
@@ -61,6 +64,9 @@ app:
     execucoes-limit: ${APP_API_EXECUCOES_LIMIT:20}
 
 logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
   level:
     root: INFO
     com.exemplo.importacaofinanceira: INFO

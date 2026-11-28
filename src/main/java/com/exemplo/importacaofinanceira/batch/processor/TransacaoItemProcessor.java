@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  * Valida e normaliza uma linha crua do CSV.
@@ -22,6 +23,7 @@ public class TransacaoItemProcessor implements ItemProcessor<TransacaoCsv, Trans
 
     private static final int TAMANHO_MAXIMO_DESCRICAO = 255;
     private static final int TAMANHO_MAXIMO_ID_EXTERNO = 64;
+    private static final Pattern PADRAO_ID_EXTERNO = Pattern.compile("^[A-Za-z0-9_-]{3,64}$");
 
     private final long falharNaLinha;
 
@@ -48,7 +50,7 @@ public class TransacaoItemProcessor implements ItemProcessor<TransacaoCsv, Trans
         if (idExterno.length() > TAMANHO_MAXIMO_ID_EXTERNO) {
             throw new ValidacaoException("id_externo muito longo: " + idExterno.length() + " caracteres");
         }
-        if (!idExterno.matches("^[A-Za-z0-9_-]{3,64}$")) {
+        if (!PADRAO_ID_EXTERNO.matcher(idExterno).matches()) {
             throw new ValidacaoException("id_externo inválido: " + idExterno);
         }
 

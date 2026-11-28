@@ -134,7 +134,7 @@ public class ImportacaoJobConfig {
     }
 
     @Bean
-    public SkipPolicy politicaSkip(@Value("${app.batch.skip-limit:100}") int limite) {
+    public SkipPolicy politicaSkip(@Value("${app.batch.skip-limit:1000}") int limite) {
         // Somente erros de parse e de validação são puláveis; falhas simuladas interrompem o job.
         Map<Class<? extends Throwable>, Boolean> pulaveis = Map.of(
                 FlatFileParseException.class, true,
@@ -161,7 +161,6 @@ public class ImportacaoJobConfig {
         executor.setMaxPoolSize(threads);
         executor.setQueueCapacity(threads * 4);
         executor.setThreadNamePrefix("batch-worker-");
-        executor.initialize();
         return executor;
     }
 
