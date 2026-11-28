@@ -29,8 +29,8 @@ docker compose up --build
 
 A última execução completa da suíte antes do ajuste final do writer passou com 14 testes verdes.
 Após o ajuste, os jobs de 100 mil e 1 milhão foram executados manualmente contra PostgreSQL,
-inclusive no modo paralelo, com relatório de conciliação correto. O CI do GitHub também deve ser
-acompanhado no primeiro push.
+inclusive no modo paralelo, com relatório de conciliação correto. O CI do GitHub executou
+`./mvnw -B verify` com sucesso no run 2; o run final do push mais recente deve ser acompanhado.
 
 ## Critérios de pronto
 

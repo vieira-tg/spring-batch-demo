@@ -239,6 +239,10 @@ rm -f dados/*.csv
 ```
 
 > O compose usa a senha de `.env`. Nenhum segredo real está no repositório.
+>
+> Em Linux, o container da aplicação roda com UID 10001 e o diretório `./dados` é um bind mount.
+> Se o seu usuário não permitir escrita para esse UID, gere os CSVs no host antes
+> (`sh scripts/gerar-csv.sh 100000 dados/transacoes-100k.csv`) ou ajuste as permissões do diretório.
 
 ### Opção 2: aplicação local
 
