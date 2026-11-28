@@ -15,22 +15,23 @@ Tarefa atual: construir o repositório público `spring-batch-demo` do zero.
 - [x] Etapa 7: Dockerfile, docker-compose, GitHub Actions.
 - [x] Etapa 8: benchmarks reais, README completo e revisão final.
 - [x] Etapa 9: push do repositório público para o GitHub.
-- [ ] Validação manual final: `./mvnw verify` e `docker compose up --build` com Docker ativo; acompanhar CI.
+- [x] `./mvnw verify` verde no CI do GitHub (run 4).
+- [ ] Validação manual final do `docker compose up --build` com Docker Desktop ativo.
 
 ## Pendências de validação manual
 
 O Docker Desktop da máquina de desenvolvimento ficou indisponível após as medições (engine retornando
-HTTP 500). Com o Docker ativo, executar:
+HTTP 500). O `./mvnw verify` foi executado com sucesso no CI (run 4), cobrindo build, testes
+unitários e testes de integração com Testcontainers. Falta apenas validar o Compose localmente:
 
 ```bash
-./mvnw verify
+cp .env.example .env
 docker compose up --build
 ```
 
 A última execução completa da suíte antes do ajuste final do writer passou com 14 testes verdes.
 Após o ajuste, os jobs de 100 mil e 1 milhão foram executados manualmente contra PostgreSQL,
-inclusive no modo paralelo, com relatório de conciliação correto. O CI do GitHub executou
-`./mvnw -B verify` com sucesso no run 2; o run final do push mais recente deve ser acompanhado.
+inclusive no modo paralelo, com relatório de conciliação correto.
 
 ## Critérios de pronto
 
