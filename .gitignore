@@ -1,0 +1,30 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Segredos e configuracoes locais
+.env
+.env.*
+!.env.example
+
+# Dados gerados
+dados/*.csv
+dados/*.log
+*.csv.gz
+
+# Logs
+*.log
+logs/
+
+# Artefatos de build
+build/
+out/
