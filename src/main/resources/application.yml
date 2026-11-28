@@ -5,7 +5,7 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/spring_batch_demo}
     username: ${SPRING_DATASOURCE_USERNAME:spring_batch_demo}
-    password: ${SPRING_DATASOURCE_PASSWORD}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
     hikari:
       maximum-pool-size: ${APP_DB_POOL_SIZE:12}
       minimum-idle: 2
